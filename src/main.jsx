@@ -90,9 +90,10 @@ function App(){
       </section>
       <section className="closing section-pad"><div className="closing-flower">✿</div><p className="eyebrow">YOUR PRESENCE IS OUR PRESENT</p><h2>Come share in<br/><em>our happiness.</em></h2><p>We look forward to celebrating this special beginning with you. Your love and blessings will make our day even more meaningful.</p><div className="closing-names script">Joju & Jinu</div><button className="share-button" onClick={share}><Share2 size={16}/> SHARE THE INVITATION</button></section>
       <section className="story-credit">
+        <img className="naithan-logo" src="/images/naithan-logo.webp" alt="Naithan Wedding Stories logo" loading="lazy"/>
         <p className="eyebrow">THE ART OF KEEPING MOMENTS</p>
         <h2>Beautifully captured.<br/><em>Forever remembered.</em></h2>
-        <p className="story-credit-copy">Every celebration has a story worth holding close. Naithan Wedding Story captures the beauty, emotion and elegance of your special moments, turning them into memories to cherish for a lifetime.</p>
+        <p className="story-credit-copy">Weaving elegance into every moment, your celebrations immortalized by Naithan Wedding Stories.</p>
         <a className="story-instagram" href="https://www.instagram.com/naithanweddingstory" target="_blank" rel="noopener noreferrer" aria-label="Explore Naithan Wedding Story on Instagram"><span className="story-instagram-icon">◎</span> EXPLORE NAITHAN WEDDING STORY <span aria-hidden="true">↗</span></a>
         <a className="story-phone" href="tel:+918075269110">For enquiries · +91 80752 69110</a>
       </section>

@@ -81,3 +81,6 @@
 .story-phone{display:block;width:max-content;max-width:100%;margin:0 auto;color:#737761;text-decoration:none;font:400 12px 'DM Sans',sans-serif;letter-spacing:.04em}
 .story-phone:hover{text-decoration:underline;color:#343a32}
 @media(max-width:600px){.story-credit{padding:78px 22px}.story-credit-copy{font-size:13px}.story-instagram{font-size:8px;letter-spacing:.1em;padding:13px 14px}}
+
+.naithan-logo{display:block;width:min(220px,55vw);height:auto;max-height:190px;object-fit:contain;margin:0 auto 26px;mix-blend-mode:multiply}
+@media(max-width:600px){.naithan-logo{width:min(190px,52vw);margin-bottom:22px}}
