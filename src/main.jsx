@@ -18,10 +18,24 @@ function countdown(){ const diff = Math.max(0, EVENT_DATE.getTime() - Date.now()
 function App(){
   const [opened,setOpened] = useState(false); const [playing,setPlaying] = useState(false); const [muted,setMuted] = useState(false); const [left,setLeft] = useState(countdown()); const audio = useRef(null);
   useEffect(()=>{ const id=setInterval(()=>setLeft(countdown()),1000); return ()=>clearInterval(id); },[]);
-  const openInvitation = ()=>{ setOpened(true); if(audio.current){ const playPromise=audio.current.play(); if(playPromise && typeof playPromise.then==='function'){ playPromise.then(()=>setPlaying(true)).catch(()=>setPlaying(false)); } else { setPlaying(true); } } };\n  const toggleMusic = async()=>{ if(!audio.current) return; try { if(playing){audio.current.pause();setPlaying(false);} else {await audio.current.play();setPlaying(true);} } catch {setPlaying(false);} };
+  const openInvitation = () => {
+    setOpened(true);
+    const player = audio.current;
+    if (!player) return;
+    player.volume = 1;
+    player.muted = false;
+    const start = player.play();
+    if (start && typeof start.then === 'function') {
+      start.then(() => setPlaying(true)).catch((error) => {
+        console.warn('Music playback was blocked:', error);
+        setPlaying(false);
+      });
+    }
+  };
+  const toggleMusic = async()=>{ if(!audio.current) return; try { if(playing){audio.current.pause();setPlaying(false);} else {await audio.current.play();setPlaying(true);} } catch {setPlaying(false);} };
   const share = async()=>{ const data={title:'Joju & Jinu — Engagement',text:'Join us to celebrate the engagement of Joju & Jinu on 4 January 2027 at 11:30 PM.',url:window.location.href}; if(navigator.share){try{await navigator.share(data)}catch{}} else if(navigator.clipboard){await navigator.clipboard.writeText(data.text+' '+data.url); alert('Invitation text copied.');} };
   return <>
-    <audio ref={audio} src="/song.mp3" loop preload="none" onEnded={()=>setPlaying(false)} />
+    <audio ref={audio} src="/song.mp3" loop preload="auto" onEnded={()=>setPlaying(false)} />
     <button className="music-control" onClick={toggleMusic} aria-label={playing?'Pause music':'Play music'}><Music2 size={17}/><span>{playing?'Pause music':'Play our song'}</span>{playing?<Volume2 size={16}/>:<VolumeX size={16}/>}</button>
     <AnimatePresence>
       {!opened && <motion.div className="intro intro-cinematic" initial={{opacity:1}} exit={{opacity:0,scale:1.04,filter:'blur(8px)'}} transition={{duration:1.15,ease:[.22,.61,.36,1]}}>
