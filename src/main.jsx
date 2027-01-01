@@ -89,6 +89,13 @@ function App(){
         <div className="event-photo"/><div className="event-panel"><p className="eyebrow">SAVE THE DATE</p><h2>The <em>celebration</em></h2><div className="event-detail"><CalendarDays/><div><span>WHEN</span><strong>Monday, 04 January 2027</strong></div></div><div className="event-detail"><Clock3/><div><span>TIME</span><strong>11:30 PM</strong></div></div><div className="event-detail"><MapPin/><div><span>WHERE</span><strong>Kallarackal Auditorium</strong><small>Vellayamkudy</small></div></div><a className="map-button" href={MAP_URL} target="_blank" rel="noreferrer"><Navigation size={16}/> GET DIRECTIONS</a><p className="reception-note">Reception to follow</p></div>
       </section>
       <section className="closing section-pad"><div className="closing-flower">✿</div><p className="eyebrow">YOUR PRESENCE IS OUR PRESENT</p><h2>Come share in<br/><em>our happiness.</em></h2><p>We look forward to celebrating this special beginning with you. Your love and blessings will make our day even more meaningful.</p><div className="closing-names script">Joju & Jinu</div><button className="share-button" onClick={share}><Share2 size={16}/> SHARE THE INVITATION</button></section>
+      <section className="story-credit">
+        <p className="eyebrow">THE ART OF KEEPING MOMENTS</p>
+        <h2>Beautifully captured.<br/><em>Forever remembered.</em></h2>
+        <p className="story-credit-copy">Every celebration has a story worth holding close. Naithan Wedding Story captures the beauty, emotion and elegance of your special moments, turning them into memories to cherish for a lifetime.</p>
+        <a className="story-instagram" href="https://www.instagram.com/naithanweddingstory" target="_blank" rel="noopener noreferrer" aria-label="Explore Naithan Wedding Story on Instagram"><span className="story-instagram-icon">◎</span> EXPLORE NAITHAN WEDDING STORY <span aria-hidden="true">↗</span></a>
+        <a className="story-phone" href="tel:+918075269110">For enquiries · +91 80752 69110</a>
+      </section>
       <footer><span className="footer-mark">N</span><span>MADE WITH LOVE BY <b>NILORA</b></span><span>© 2027 JOJU & JINU</span></footer>
     </main>
   </>;

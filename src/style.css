@@ -66,3 +66,18 @@
  .gallery-side-note{display:none}
  .editorial-photo figcaption{left:9px;right:9px;bottom:9px;font-size:6px;letter-spacing:.13em}
 }
+
+/* Wedding photography credit and Instagram showcase */
+.story-credit{position:relative;overflow:hidden;text-align:center;padding:clamp(76px,10vw,130px) 22px;background:#e8e9df;color:#343a32}
+.story-credit:before,.story-credit:after{content:'✧';position:absolute;color:#b7a779;font-size:28px;opacity:.65}
+.story-credit:before{top:35px;left:9%}.story-credit:after{bottom:35px;right:9%}
+.story-credit .eyebrow{letter-spacing:.25em;color:#7b806d;margin-bottom:18px}
+.story-credit h2{font:400 clamp(42px,6vw,68px)/1.02 'Cormorant Garamond',serif;margin:0 auto 22px}
+.story-credit h2 em{color:#8d8b68;font-style:italic}
+.story-credit-copy{max-width:570px;margin:0 auto;color:#686d5f;font:400 14px/1.9 'DM Sans',sans-serif}
+.story-instagram{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin:32px auto 13px;padding:14px 22px;border:1px solid #92947e;color:#424a3b;text-decoration:none;font:500 9px 'DM Sans',sans-serif;letter-spacing:.16em;transition:background .25s,color .25s,border-color .25s}
+.story-instagram:hover{background:#657154;color:#fff;border-color:#657154}
+.story-instagram-icon{font-size:19px;line-height:1}
+.story-phone{display:block;width:max-content;max-width:100%;margin:0 auto;color:#737761;text-decoration:none;font:400 12px 'DM Sans',sans-serif;letter-spacing:.04em}
+.story-phone:hover{text-decoration:underline;color:#343a32}
+@media(max-width:600px){.story-credit{padding:78px 22px}.story-credit-copy{font-size:13px}.story-instagram{font-size:8px;letter-spacing:.1em;padding:13px 14px}}
