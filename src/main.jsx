@@ -90,7 +90,18 @@ function App(){
       </section>
       <section className="closing section-pad"><div className="closing-flower">✿</div><p className="eyebrow">YOUR PRESENCE IS OUR PRESENT</p><h2>Come share in<br/><em>our happiness.</em></h2><p>We look forward to celebrating this special beginning with you. Your love and blessings will make our day even more meaningful.</p><div className="closing-names script">Joju & Jinu</div><button className="share-button" onClick={share}><Share2 size={16}/> SHARE THE INVITATION</button></section>
       <section className="story-credit">
-        <img className="naithan-logo" src="/images/naithan-logo.webp" alt="Naithan Wedding Stories logo" loading="lazy"/>
+        <div className="naithan-lockup" role="img" aria-label="Naithan Wedding Stories">
+          <svg className="naithan-emblem" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="51" fill="none" stroke="currentColor" strokeWidth="2"/>
+            <path d="M60 9 C91 27 100 43 111 60 C91 93 77 101 60 111 C29 93 20 77 9 60 C29 27 43 19 60 9Z" fill="none" stroke="currentColor" strokeWidth="2"/>
+            <path d="M60 9 C38 38 38 82 60 111 M9 60 C38 38 82 38 111 60 M9 60 C38 82 82 82 111 60 M60 9 C82 38 82 82 60 111" fill="none" stroke="currentColor" strokeWidth="2"/>
+            <path d="M60 27 C80 41 80 79 60 93 C40 79 40 41 60 27Z M27 60 C41 40 79 40 93 60 C79 80 41 80 27 60Z" fill="none" stroke="currentColor" strokeWidth="2"/>
+            <circle cx="60" cy="60" r="12" fill="none" stroke="currentColor" strokeWidth="2"/>
+          </svg>
+          <span className="naithan-wordmark">NAITHAN</span>
+          <span className="naithan-submark">WEDDING STORIES</span>
+        </div>
+        <div className="petal-drift" aria-hidden="true">{Array.from({length:16},(_,i)=><i key={i} style={{"--i":i}}/>)}</div>
         <p className="eyebrow">THE ART OF KEEPING MOMENTS</p>
         <h2>Beautifully captured.<br/><em>Forever remembered.</em></h2>
         <p className="story-credit-copy">Weaving elegance into every moment, your celebrations immortalized by Naithan Wedding Stories.</p>
