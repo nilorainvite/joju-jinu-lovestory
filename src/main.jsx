@@ -101,7 +101,7 @@ function App(){
           <span className="naithan-wordmark">NAITHAN</span>
           <span className="naithan-submark">WEDDING STORIES</span>
         </div>
-        <div className="petal-drift" aria-hidden="true">{Array.from({length:16},(_,i)=><i key={i} style={{"--i":i}}/>)}</div>
+        <div className="petal-drift" aria-hidden="true">{Array.from({length:22},(_,i)=><i key={i} style={{left:`${(i*43)%100}%`,animationDelay:`${i*-0.72}s`,animationDuration:`${8+(i%5)*1.6}s`,width:`${8+(i%4)*3}px`,height:`${13+(i%4)*4}px`}}/>)}</div>
         <p className="eyebrow">THE ART OF KEEPING MOMENTS</p>
         <h2>Beautifully captured.<br/><em>Forever remembered.</em></h2>
         <p className="story-credit-copy">Weaving elegance into every moment, your celebrations immortalized by Naithan Wedding Stories.</p>

@@ -90,9 +90,7 @@
 .naithan-wordmark{font:500 clamp(34px,5vw,48px)/1 'Cormorant Garamond',serif;letter-spacing:.22em;padding-left:.22em;color:#927b50}
 .naithan-submark{font:400 10px 'DM Sans',sans-serif;letter-spacing:.43em;padding-left:.43em;margin-top:10px;color:#81785e}
 .petal-drift{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
-.petal-drift i{position:absolute;top:-35px;left:calc((var(--i)*7.13%) + 2%);width:11px;height:17px;border-radius:100% 0 100% 0;background:linear-gradient(145deg,#f3b8c4,#d9829b);opacity:0;transform:rotate(28deg);animation:petal-fall calc(8s + (var(--i)%5)*1.7s) linear infinite;animation-delay:calc(var(--i)*-.85s)}
-@keyframes petal-fall{0%{transform:translate3d(0,-30px,0) rotate(10deg);opacity:0}8%{opacity:.75}50%{transform:translate3d(35px,380px,0) rotate(190deg);opacity:.65}92%{opacity:.45}100%{transform:translate3d(-18px,820px,0) rotate(360deg);opacity:0}}
-.story-credit{isolation:isolate}
-.story-credit .eyebrow,.story-credit h2,.story-credit-copy,.story-instagram,.story-phone{position:relative;z-index:2}
+.petal-drift i{position:absolute;top:-28px;display:block;border-radius:100% 0 100% 0;background:linear-gradient(145deg,#ffd6df 0%,#ed9caf 48%,#d97893 100%);box-shadow:0 2px 8px rgba(180,105,125,.14);opacity:0;transform:translate3d(0,-30px,0) rotate(10deg);animation-name:petal-fall;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform,opacity}
+@keyframes petal-fall{0%{transform:translate3d(0,-30px,0) rotate(10deg);opacity:0}8%{opacity:.82}45%{transform:translate3d(34px,360px,0) rotate(170deg);opacity:.72}85%{opacity:.55}100%{transform:translate3d(-22px,780px,0) rotate(360deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.petal-drift i{animation:none;display:none}}
 @media(max-width:600px){.naithan-emblem{width:88px;height:88px}.naithan-wordmark{font-size:36px}.naithan-submark{font-size:8px}}
