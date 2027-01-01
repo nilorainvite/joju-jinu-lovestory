@@ -24,14 +24,18 @@ function App(){
     <audio ref={audio} src="/song.mp3" loop preload="none" onEnded={()=>setPlaying(false)} />
     <button className="music-control" onClick={toggleMusic} aria-label={playing?'Pause music':'Play music'}><Music2 size={17}/><span>{playing?'Pause music':'Play our song'}</span>{playing?<Volume2 size={16}/>:<VolumeX size={16}/>}</button>
     <AnimatePresence>
-      {!opened && <motion.div className="intro" initial={{opacity:1}} exit={{opacity:0,scale:1.03}} transition={{duration:.9}}>
-        <div className="intro-grain"/><div className="intro-content">
-          <motion.div initial={{y:16,opacity:0}} animate={{y:0,opacity:1}} transition={{delay:.2}} className="eyebrow"><Sparkles size={13}/> A LITTLE NOTE FROM OUR HEARTS <Sparkles size={13}/></motion.div>
-          <motion.div className="envelope" initial={{y:30,opacity:0}} animate={{y:0,opacity:1}} transition={{delay:.35,duration:1}} onClick={()=>setOpened(true)} role="button" tabIndex="0" onKeyDown={e=>e.key==='Enter'&&setOpened(true)}>
-            <div className="envelope-flap"/><div className="envelope-paper"><span className="script">You are invited</span><span className="monogram">J <i>&</i> J</span><span className="tiny">JOJU & JINU</span></div><div className="seal">J<span>&</span>J</div>
-          </motion.div>
-          <motion.p initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.9}}>A beautiful moment is waiting to unfold.</motion.p>
-          <motion.button className="open-button" initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} transition={{delay:1.1}} onClick={()=>setOpened(true)}>OPEN INVITATION <span>↗</span></motion.button>
+      {!opened && <motion.div className="intro intro-cinematic" initial={{opacity:1}} exit={{opacity:0,scale:1.04,filter:'blur(8px)'}} transition={{duration:1.15,ease:[.22,.61,.36,1]}}>
+        <motion.div className="intro-photo" initial={{scale:1.12}} animate={{scale:1}} transition={{duration:2.2,ease:'easeOut'}} />
+        <div className="intro-vignette" />
+        <motion.div className="intro-frame" initial={{opacity:0,scale:.94}} animate={{opacity:1,scale:1}} transition={{delay:.25,duration:1.1}} />
+        <div className="intro-content cinematic-content">
+          <motion.p className="eyebrow intro-kicker" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:.45}}>A MOMENT TO REMEMBER</motion.p>
+          <motion.div className="intro-flourish" initial={{scaleX:0}} animate={{scaleX:1}} transition={{delay:.75,duration:1}} />
+          <motion.p className="script intro-prelude" initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:.8,duration:1}}>With love, we invite you to</motion.p>
+          <motion.h1 className="intro-names" initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{delay:1.05,duration:1.15}}>Joju <i>&</i> Jinu</motion.h1>
+          <motion.p className="intro-date" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:1.45}}>04 · 01 · 2027 <span>—</span> 11:30 PM</motion.p>
+          <motion.button className="open-button cinematic-open" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:1.7}} onClick={()=>setOpened(true)}><span className="open-dot"/> STEP INTO OUR STORY <span className="open-arrow">↗</span></motion.button>
+          <motion.p className="intro-footnote" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:2}}>KALLARACKAL AUDITORIUM · VELLAYAMKUDY</motion.p>
         </div>
       </motion.div>}
     </AnimatePresence>
