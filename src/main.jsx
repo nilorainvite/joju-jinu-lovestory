@@ -36,7 +36,7 @@ function App(){
   const share = async()=>{ const data={title:'Joju & Jinu — Engagement',text:'Join us to celebrate the engagement of Joju & Jinu on 4 January 2027 at 11:30 PM.',url:window.location.href}; if(navigator.share){try{await navigator.share(data)}catch{}} else if(navigator.clipboard){await navigator.clipboard.writeText(data.text+' '+data.url); alert('Invitation text copied.');} };
   return <>
     <audio ref={audio} src="/song.mp3" loop preload="auto" onEnded={()=>setPlaying(false)} />
-    <div className="petal-global" aria-hidden="true">{Array.from({length:30},(_,i)=><i key={i} style={{left:`${(i*37)%100}%`,animationDelay:`${i*-0.83}s`,animationDuration:`${9+(i%6)*1.5}s`,width:`${7+(i%4)*3}px`,height:`${12+(i%4)*4}px`}}/>)}</div>
+    {opened && <div className="petal-global" aria-hidden="true">{Array.from({length:30},(_,i)=><i key={i} style={{left:`${(i*37)%100}%`,animationDelay:`${i*-0.83}s`,animationDuration:`${9+(i%6)*1.5}s`,width:`${7+(i%4)*3}px`,height:`${12+(i%4)*4}px`}}/>)}</div>}
     <button className="music-control" onClick={toggleMusic} aria-label={playing?'Pause music':'Play music'}><Music2 size={17}/><span>{playing?'Pause music':'Play our song'}</span>{playing?<Volume2 size={16}/>:<VolumeX size={16}/>}</button>
     <AnimatePresence>
       {!opened && <motion.div className="intro intro-cinematic" initial={{opacity:1}} exit={{opacity:0,scale:1.04,filter:'blur(8px)'}} transition={{duration:1.15,ease:[.22,.61,.36,1]}}>
