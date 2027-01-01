@@ -18,7 +18,7 @@ function countdown(){ const diff = Math.max(0, EVENT_DATE.getTime() - Date.now()
 function App(){
   const [opened,setOpened] = useState(false); const [playing,setPlaying] = useState(false); const [muted,setMuted] = useState(false); const [left,setLeft] = useState(countdown()); const audio = useRef(null);
   useEffect(()=>{ const id=setInterval(()=>setLeft(countdown()),1000); return ()=>clearInterval(id); },[]);
-  const toggleMusic = async()=>{ if(!audio.current) return; try { if(playing){audio.current.pause();setPlaying(false);} else {await audio.current.play();setPlaying(true);} } catch {setPlaying(false);} };
+  const openInvitation = ()=>{ setOpened(true); if(audio.current){ const playPromise=audio.current.play(); if(playPromise && typeof playPromise.then==='function'){ playPromise.then(()=>setPlaying(true)).catch(()=>setPlaying(false)); } else { setPlaying(true); } } };\n  const toggleMusic = async()=>{ if(!audio.current) return; try { if(playing){audio.current.pause();setPlaying(false);} else {await audio.current.play();setPlaying(true);} } catch {setPlaying(false);} };
   const share = async()=>{ const data={title:'Joju & Jinu — Engagement',text:'Join us to celebrate the engagement of Joju & Jinu on 4 January 2027 at 11:30 PM.',url:window.location.href}; if(navigator.share){try{await navigator.share(data)}catch{}} else if(navigator.clipboard){await navigator.clipboard.writeText(data.text+' '+data.url); alert('Invitation text copied.');} };
   return <>
     <audio ref={audio} src="/song.mp3" loop preload="none" onEnded={()=>setPlaying(false)} />
@@ -34,7 +34,7 @@ function App(){
           <motion.p className="script intro-prelude" initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:.8,duration:1}}>With love, we invite you to</motion.p>
           <motion.h1 className="intro-names" initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{delay:1.05,duration:1.15}}>Joju <i>&</i> Jinu</motion.h1>
           <motion.p className="intro-date" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:1.45}}>04 · 01 · 2027 <span>—</span> 11:30 PM</motion.p>
-          <motion.button className="open-button cinematic-open" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:1.7}} onClick={()=>setOpened(true)}><span className="open-dot"/> STEP INTO OUR STORY <span className="open-arrow">↗</span></motion.button>
+          <motion.button className="open-button cinematic-open" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:1.7}} onClick={openInvitation}><span className="open-dot"/> STEP INTO OUR STORY <span className="open-arrow">↗</span></motion.button>
           <motion.p className="intro-footnote" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:2}}>KALLARACKAL AUDITORIUM · VELLAYAMKUDY</motion.p>
         </div>
       </motion.div>}
