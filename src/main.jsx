@@ -5,7 +5,7 @@ import { MapPin, CalendarDays, Clock3, Music2, Volume2, VolumeX, Heart, ArrowDow
 import './style.css';
 
 const MAP_URL = 'https://maps.app.goo.gl/ZYkgJQoNWFPSYtAW6?g_st=iw';
-const EVENT_DATE = new Date('2027-01-04T23:30:00+05:30');
+const EVENT_DATE = new Date('2027-01-04T11:30:00+05:30');
 const photos = [
   { src: '/images/couple-walk.webp', alt: 'Joju and Jinu walking hand in hand in a green garden', className: 'photo-tall' },
   { src: '/images/couple-closeup.jpg', alt: 'A close and tender moment between Joju and Jinu', className: 'photo-close' },
@@ -33,7 +33,7 @@ function App(){
     }
   };
   const toggleMusic = async()=>{ if(!audio.current) return; try { if(playing){audio.current.pause();setPlaying(false);} else {await audio.current.play();setPlaying(true);} } catch {setPlaying(false);} };
-  const share = async()=>{ const data={title:'Joju & Jinu — Engagement',text:'Join us to celebrate the engagement of Joju & Jinu on 4 January 2027 at 11:30 PM.',url:window.location.href}; if(navigator.share){try{await navigator.share(data)}catch{}} else if(navigator.clipboard){await navigator.clipboard.writeText(data.text+' '+data.url); alert('Invitation text copied.');} };
+  const share = async()=>{ const data={title:'Joju & Jinu — Engagement',text:'Join us to celebrate the engagement of Joju & Jinu on 4 January 2027 at 11:30 AM.',url:window.location.href}; if(navigator.share){try{await navigator.share(data)}catch{}} else if(navigator.clipboard){await navigator.clipboard.writeText(data.text+' '+data.url); alert('Invitation text copied.');} };
   return <>
     <audio ref={audio} src="/song.mp3" loop preload="auto" onEnded={()=>setPlaying(false)} />
     {opened && <div className="petal-global" aria-hidden="true">{Array.from({length:30},(_,i)=><i key={i} style={{left:`${(i*37)%100}%`,animationDelay:`${i*-0.83}s`,animationDuration:`${9+(i%6)*1.5}s`,width:`${7+(i%4)*3}px`,height:`${12+(i%4)*4}px`}}/>)}</div>}
@@ -48,7 +48,7 @@ function App(){
           <motion.div className="intro-flourish" initial={{scaleX:0}} animate={{scaleX:1}} transition={{delay:.75,duration:1}} />
           <motion.p className="script intro-prelude" initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:.8,duration:1}}>With love, we invite you to</motion.p>
           <motion.h1 className="intro-names" initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{delay:1.05,duration:1.15}}>Joju <i>&</i> Jinu</motion.h1>
-          <motion.p className="intro-date" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:1.45}}>04 · 01 · 2027 <span>—</span> 11:30 PM</motion.p>
+          <motion.p className="intro-date" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:1.45}}>04 · 01 · 2027 <span>—</span> 11:30 AM</motion.p>
           <motion.button className="open-button cinematic-open" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:1.7}} onClick={openInvitation}><span className="open-dot"/> STEP INTO OUR STORY <span className="open-arrow">↗</span></motion.button>
           <motion.p className="intro-footnote" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:2}}>KALLARACKAL AUDITORIUM · VELLAYAMKUDY</motion.p>
         </div>
@@ -63,7 +63,7 @@ function App(){
           <p className="script hero-script">A promise, a beginning, a forever</p>
           <h1>Joju <span>&</span><br/>Jinu</h1>
           <div className="hero-rule"><i/></div>
-          <p className="hero-date">MONDAY <b>·</b> 04 JANUARY 2027 <b>·</b> 11:30 PM</p>
+          <p className="hero-date">MONDAY <b>·</b> 04 JANUARY 2027 <b>·</b> 11:30 AM</p>
           <p className="hero-invite">joyfully invite you to celebrate their engagement</p>
           <a href="#celebration" className="scroll-cue">DISCOVER OUR DAY <ArrowDown size={15}/></a>
         </div>
@@ -85,9 +85,9 @@ function App(){
           <div className="gallery-side-note"><span className="gallery-line"/><span>THE LITTLE THINGS<br/>WE WANT TO REMEMBER</span><span className="gallery-side-script script">Moments in bloom</span></div>
         </div>
       </section>
-      <section className="countdown-section section-pad"><p className="eyebrow">THE MOMENT IS GETTING CLOSER</p><h2>Counting down to <em>our day</em></h2><div className="countdown">{Object.entries(left).map(([label,value])=><div className="count-cell" key={label}><strong>{String(value).padStart(2,'0')}</strong><span>{label}</span></div>)}</div><p className="count-note">Until Monday, 4 January 2027 · 11:30 PM IST</p></section>
+      <section className="countdown-section section-pad"><p className="eyebrow">THE MOMENT IS GETTING CLOSER</p><h2>Counting down to <em>our day</em></h2><div className="countdown">{Object.entries(left).map(([label,value])=><div className="count-cell" key={label}><strong>{String(value).padStart(2,'0')}</strong><span>{label}</span></div>)}</div><p className="count-note">Until Monday, 4 January 2027 · 11:30 AM IST</p></section>
       <section className="event-section">
-        <div className="event-photo"/><div className="event-panel"><p className="eyebrow">SAVE THE DATE</p><h2>The <em>celebration</em></h2><div className="event-detail"><CalendarDays/><div><span>WHEN</span><strong>Monday, 04 January 2027</strong></div></div><div className="event-detail"><Clock3/><div><span>TIME</span><strong>11:30 PM</strong></div></div><div className="event-detail"><MapPin/><div><span>WHERE</span><strong>Kallarackal Auditorium</strong><small>Vellayamkudy</small></div></div><a className="map-button" href={MAP_URL} target="_blank" rel="noreferrer"><Navigation size={16}/> GET DIRECTIONS</a><p className="reception-note">Reception to follow</p></div>
+        <div className="event-photo"/><div className="event-panel"><p className="eyebrow">SAVE THE DATE</p><h2>The <em>celebration</em></h2><div className="event-detail"><CalendarDays/><div><span>WHEN</span><strong>Monday, 04 January 2027</strong></div></div><div className="event-detail"><Clock3/><div><span>TIME</span><strong>11:30 AM</strong></div></div><div className="event-detail"><MapPin/><div><span>WHERE</span><strong>Kallarackal Auditorium</strong><small>Vellayamkudy</small></div></div><a className="map-button" href={MAP_URL} target="_blank" rel="noreferrer"><Navigation size={16}/> GET DIRECTIONS</a><p className="reception-note">Reception to follow</p></div>
       </section>
       <section className="closing section-pad"><div className="closing-flower">✿</div><p className="eyebrow">YOUR PRESENCE IS OUR PRESENT</p><h2>Come share in<br/><em>our happiness.</em></h2><p>We look forward to celebrating this special beginning with you. Your love and blessings will make our day even more meaningful.</p><div className="closing-names script">Joju & Jinu</div><button className="share-button" onClick={share}><Share2 size={16}/> SHARE THE INVITATION</button></section>
       <section className="story-credit">

@@ -4,7 +4,7 @@ A responsive, cinematic engagement invitation built with React + Vite.
 
 ## Event details
 - Monday, 4 January 2027
-- 11:30 PM IST (Asia/Kolkata)
+- 11:30 AM IST (Asia/Kolkata)
 - Kallarackal Auditorium, Vellayamkudy
 - Directions: https://maps.app.goo.gl/ZYkgJQoNWFPSYtAW6?g_st=iw
 
