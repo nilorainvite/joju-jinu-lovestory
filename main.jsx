@@ -1,0 +1,73 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { motion, AnimatePresence } from 'framer-motion';
+import { MapPin, CalendarDays, Clock3, Music2, Volume2, VolumeX, Heart, ArrowDown, Navigation, Share2, Sparkles } from 'lucide-react';
+import './style.css';
+
+const MAP_URL = 'https://maps.app.goo.gl/ZYkgJQoNWFPSYtAW6?g_st=iw';
+const EVENT_DATE = new Date('2027-01-04T23:30:00+05:30');
+const photos = [
+  { src: '/images/couple-walk.webp', alt: 'Joju and Jinu walking hand in hand in a green garden', className: 'photo-tall' },
+  { src: '/images/couple-closeup.jpg', alt: 'A close and tender moment between Joju and Jinu', className: 'photo-close' },
+  { src: '/images/couple-river-wide.jpg', alt: 'Joju and Jinu sitting beside a quiet stream', className: 'photo-wide' },
+  { src: '/images/couple-by-river.jpg', alt: 'Joju and Jinu standing together by the water', className: 'photo-tall' },
+  { src: '/images/couple-portrait.jpg', alt: 'Joju and Jinu holding a bouquet of white flowers', className: 'photo-portrait' },
+  { src: '/images/couple-flowers.jpg', alt: 'Joju and Jinu sharing a happy moment with flowers', className: 'photo-portrait' },
+];
+function countdown(){ const diff = Math.max(0, EVENT_DATE.getTime() - Date.now()); return { days: Math.floor(diff/86400000), hours: Math.floor(diff/3600000)%24, minutes: Math.floor(diff/60000)%60, seconds: Math.floor(diff/1000)%60 }; }
+function App(){
+  const [opened,setOpened] = useState(false); const [playing,setPlaying] = useState(false); const [muted,setMuted] = useState(false); const [left,setLeft] = useState(countdown()); const audio = useRef(null);
+  useEffect(()=>{ const id=setInterval(()=>setLeft(countdown()),1000); return ()=>clearInterval(id); },[]);
+  const toggleMusic = async()=>{ if(!audio.current) return; try { if(playing){audio.current.pause();setPlaying(false);} else {await audio.current.play();setPlaying(true);} } catch {setPlaying(false);} };
+  const share = async()=>{ const data={title:'Joju & Jinu — Engagement',text:'Join us to celebrate the engagement of Joju & Jinu on 4 January 2027 at 11:30 PM.',url:window.location.href}; if(navigator.share){try{await navigator.share(data)}catch{}} else if(navigator.clipboard){await navigator.clipboard.writeText(data.text+' '+data.url); alert('Invitation text copied.');} };
+  return <>
+    <audio ref={audio} src="/song.mp3" loop preload="none" onEnded={()=>setPlaying(false)} />
+    <button className="music-control" onClick={toggleMusic} aria-label={playing?'Pause music':'Play music'}><Music2 size={17}/><span>{playing?'Pause music':'Play our song'}</span>{playing?<Volume2 size={16}/>:<VolumeX size={16}/>}</button>
+    <AnimatePresence>
+      {!opened && <motion.div className="intro" initial={{opacity:1}} exit={{opacity:0,scale:1.03}} transition={{duration:.9}}>
+        <div className="intro-grain"/><div className="intro-content">
+          <motion.div initial={{y:16,opacity:0}} animate={{y:0,opacity:1}} transition={{delay:.2}} className="eyebrow"><Sparkles size={13}/> A LITTLE NOTE FROM OUR HEARTS <Sparkles size={13}/></motion.div>
+          <motion.div className="envelope" initial={{y:30,opacity:0}} animate={{y:0,opacity:1}} transition={{delay:.35,duration:1}} onClick={()=>setOpened(true)} role="button" tabIndex="0" onKeyDown={e=>e.key==='Enter'&&setOpened(true)}>
+            <div className="envelope-flap"/><div className="envelope-paper"><span className="script">You are invited</span><span className="monogram">J <i>&</i> J</span><span className="tiny">JOJU & JINU</span></div><div className="seal">J<span>&</span>J</div>
+          </motion.div>
+          <motion.p initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.9}}>A beautiful moment is waiting to unfold.</motion.p>
+          <motion.button className="open-button" initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} transition={{delay:1.1}} onClick={()=>setOpened(true)}>OPEN INVITATION <span>↗</span></motion.button>
+        </div>
+      </motion.div>}
+    </AnimatePresence>
+    <main className={opened?'site site-visible':'site'}>
+      <section className="hero">
+        <div className="hero-image"/>
+        <div className="hero-shade"/>
+        <div className="hero-copy">
+          <div className="eyebrow light">TOGETHER WITH THEIR FAMILIES</div>
+          <p className="script hero-script">A promise, a beginning, a forever</p>
+          <h1>Joju <span>&</span><br/>Jinu</h1>
+          <div className="hero-rule"><i/></div>
+          <p className="hero-date">MONDAY <b>·</b> 04 JANUARY 2027 <b>·</b> 11:30 PM</p>
+          <p className="hero-invite">joyfully invite you to celebrate their engagement</p>
+          <a href="#celebration" className="scroll-cue">DISCOVER OUR DAY <ArrowDown size={15}/></a>
+        </div>
+        <span className="hero-vertical">A CELEBRATION OF LOVE · 2027</span>
+      </section>
+      <section className="welcome section-pad" id="celebration">
+        <div className="ornament">✳</div><p className="eyebrow">WITH FULL HEARTS</p>
+        <h2>Two hearts.<br/><em>One beautiful</em> beginning.</h2>
+        <p className="welcome-text">Some moments become memories. Some promises become a lifetime. We would be delighted to have you with us as we take this special step together.</p>
+        <div className="signature script">Joju & Jinu</div>
+      </section>
+      <section className="gallery-section">
+        <div className="gallery-heading"><p className="eyebrow">LITTLE MOMENTS, BIG LOVE</p><h2>Our favourite <em>kind of forever.</em></h2></div>
+        <div className="photo-grid">{photos.map((p,i)=><motion.figure key={p.src} className={p.className} initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.7,delay:(i%3)*.08}}><img src={p.src} alt={p.alt} loading="lazy"/></motion.figure>)}</div>
+      </section>
+      <section className="countdown-section section-pad"><p className="eyebrow">THE MOMENT IS GETTING CLOSER</p><h2>Counting down to <em>our day</em></h2><div className="countdown">{Object.entries(left).map(([label,value])=><div className="count-cell" key={label}><strong>{String(value).padStart(2,'0')}</strong><span>{label}</span></div>)}</div><p className="count-note">Until Monday, 4 January 2027 · 11:30 PM IST</p></section>
+      <section className="event-section">
+        <div className="event-photo"/><div className="event-panel"><p className="eyebrow">SAVE THE DATE</p><h2>The <em>celebration</em></h2><div className="event-detail"><CalendarDays/><div><span>WHEN</span><strong>Monday, 04 January 2027</strong></div></div><div className="event-detail"><Clock3/><div><span>TIME</span><strong>11:30 PM</strong></div></div><div className="event-detail"><MapPin/><div><span>WHERE</span><strong>Kallarackal Auditorium</strong><small>Vellayamkudy</small></div></div><a className="map-button" href={MAP_URL} target="_blank" rel="noreferrer"><Navigation size={16}/> GET DIRECTIONS</a><p className="reception-note">Reception to follow</p></div>
+      </section>
+      <section className="closing section-pad"><div className="closing-flower">✿</div><p className="eyebrow">YOUR PRESENCE IS OUR PRESENT</p><h2>Come share in<br/><em>our happiness.</em></h2><p>We look forward to celebrating this special beginning with you. Your love and blessings will make our day even more meaningful.</p><div className="closing-names script">Joju & Jinu</div><button className="share-button" onClick={share}><Share2 size={16}/> SHARE THE INVITATION</button></section>
+      <footer><span className="footer-mark">N</span><span>MADE WITH LOVE BY <b>NILORA</b></span><span>© 2027 JOJU & JINU</span></footer>
+    </main>
+  </>;
+}
+
+createRoot(document.getElementById('root')).render(<App/>);
