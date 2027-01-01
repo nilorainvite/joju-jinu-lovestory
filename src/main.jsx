@@ -62,7 +62,13 @@ function App(){
       </section>
       <section className="gallery-section">
         <div className="gallery-heading"><p className="eyebrow">LITTLE MOMENTS, BIG LOVE</p><h2>Our favourite <em>kind of forever.</em></h2></div>
-        <div className="photo-grid">{photos.map((p,i)=><motion.figure key={p.src} className={p.className} initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.7,delay:(i%3)*.08}}><img src={p.src} alt={p.alt} loading="lazy"/></motion.figure>)}</div>
+        <div className="editorial-gallery">
+          {photos.map((p,i)=><motion.figure key={p.src} className={`editorial-photo editorial-photo-${i+1}`} initial={{opacity:0,y:30,scale:.98}} whileInView={{opacity:1,y:0,scale:1}} viewport={{once:true,amount:.12}} transition={{duration:.75,delay:(i%3)*.1}}>
+            <img src={p.src} alt={p.alt} loading="lazy"/>
+            <figcaption><span>JOJU & JINU</span><b>0{i+1}</b></figcaption>
+          </motion.figure>)}
+          <div className="gallery-side-note"><span className="gallery-line"/><span>THE LITTLE THINGS<br/>WE WANT TO REMEMBER</span><span className="gallery-side-script script">Moments in bloom</span></div>
+        </div>
       </section>
       <section className="countdown-section section-pad"><p className="eyebrow">THE MOMENT IS GETTING CLOSER</p><h2>Counting down to <em>our day</em></h2><div className="countdown">{Object.entries(left).map(([label,value])=><div className="count-cell" key={label}><strong>{String(value).padStart(2,'0')}</strong><span>{label}</span></div>)}</div><p className="count-note">Until Monday, 4 January 2027 · 11:30 PM IST</p></section>
       <section className="event-section">
